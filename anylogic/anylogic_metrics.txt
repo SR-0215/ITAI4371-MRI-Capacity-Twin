@@ -1,0 +1,41 @@
+ITAI 4371 Midterm Twin Checkpoint - AnyLogic metrics (MRITwin)
+Sufyan Rafiq
+
+Model: MRITwin (AnyLogic 8.9.10 PLE), time units = minutes
+Flow: sourceRegularScans + sourceEarlyRescans -> timeIn -> mriWaitingLine (FIFO)
+      -> mriScan (seizes mriScanner, capacity 1, delay uniform(40, 50)) -> timeOut -> scanComplete
+Random seed: 1 (fixed)      Stop time: 600 min (10-hour day)
+Only change between runs: sourceEarlyRescans interarrival
+  Baseline (15% flagged): uniform(150, 250) min
+  Fault / Surge (30% flagged): uniform(75, 125) min
+
+All numbers below were read from AnyLogic at t = 600 (inspectors and the
+on-canvas metrics text that AnyLogic computes during the run). See
+screenshots/Screenshot_A_Baseline.png and screenshots/Screenshot_B_Fault.png.
+
+Note on the waiting line: the Service block has its own built-in queue,
+and AnyLogic does not allow it to have capacity 0. I set it to 1, so one
+patient can wait inside mriScan right at the scanner. The "total waiting
+line" counts everyone waiting = mriWaitingLine + that one slot. That is
+the number that answers the "more than 3 people waiting" question. The
+mriWaitingLine block's own numbers are also listed.
+
+Metric                                   Baseline (15%)   Fault (30%)
+Total waiting line, average              0.437            1.432
+Total waiting line, maximum              2                4
+mriWaitingLine block, Length (av)        0.009            0.701
+mriWaitingLine block, maximum            1                3
+mriScanner utilization                   0.85             0.901
+Mean time in system (timeOut, min)       66.193           95.691
+  timeOut min / max (min)                40.061 / 89.966 43.327 / 167.344
+Scans completed (scanComplete)           11               12
+Arrivals: regular / early re-scans       10 / 2           11 / 5
+Arrivals total (timeIn in)               12               16
+Still in system at t = 600               1 (in scan)      4 (3 waiting, 1 in scan)
+
+Inspectors shown in the screenshots: mriWaitingLine (Queue), mriScanner
+(ResourcePool, Utilization), timeOut (TimeMeasureEnd, Time distribution:
+Count / Mean / Min / Max). The scanComplete Sink inspector would not open
+in the run window, so the scans-completed count is taken from the
+scanComplete block counter and the metrics text (both show the same number).
+Time in system covers patients who finished by t = 600 only.

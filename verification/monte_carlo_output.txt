@@ -1,0 +1,5 @@
+2000 simulated days per scenario, seed 1
+
+Scenario                  avg line    util  time in sys  days max>3
+Baseline (15% flagged)        0.45     87%     64.9 min          0%
+Surge (30% flagged)           1.60     90%    100.2 min         78%

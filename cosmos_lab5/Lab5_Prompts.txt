@@ -1,0 +1,10 @@
+Lab 5 Cosmos prompts (cosmos3-nano, Image Generation, seed = Lab5_Seed_MRI_01_Render.png)
+
+Variation 1 - Lighting
+Base: An MRI scan room with one closed-bore MRI scanner (white 2.0 x 1.8 x 2.2 m housing, 0.70 m teal bore ring) and a 2.5 m patient table in front of the bore, gray floor, plain white walls, a small camera box on the upper left of the scanner front. Perturbation: it is night and the room lights are off, so the only light is a dim blue glow from the bore and the control panel screens, with deep shadows across the floor and table. Constraint: preserve the exact geometric boundaries, the camera angle, and the placement of the scanner, table, panels and wall corners; do not add or remove any equipment.
+
+Variation 2 - Patient congestion
+Base: An MRI scan room with one closed-bore MRI scanner (white 2.0 x 1.8 x 2.2 m housing, 0.70 m teal bore ring) and a 2.5 m patient table in front of the bore, gray floor, plain white walls, a small camera box on the upper left of the scanner front. Perturbation: the room is crowded with five waiting patients in hospital gowns and two wheelchairs standing between the table and the camera, during a busy day. Constraint: preserve the exact geometric boundaries, the camera angle, and the placement of the scanner, table, panels and wall corners; do not add or remove any equipment.
+
+Variation 3 - Contrast spill / blocked table path
+Base: An MRI scan room with one closed-bore MRI scanner (white 2.0 x 1.8 x 2.2 m housing, 0.70 m teal bore ring) and a 2.5 m patient table in front of the bore, gray floor, plain white walls, a small camera box on the upper left of the scanner front. Perturbation: a clear liquid contrast agent has spilled across the floor in front of the table base, with a tipped-over IV pole and an injector cart blocking the path between the table and the bore. Constraint: preserve the exact geometric boundaries, the camera angle, and the placement of the scanner, table, panels and wall corners; do not add or remove the scanner or table.
