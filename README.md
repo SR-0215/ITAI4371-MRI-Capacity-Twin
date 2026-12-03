@@ -74,6 +74,8 @@ blender --background --python usd/scripts/build_mri_asset.py -- MRI_Scanner_MRI_
 
 ## Verification (accuracy vector)
 
+**Sanity checks (passed).** Patients in = finished + still inside (12 = 11 + 1 at baseline, 16 = 12 + 4 in the surge). Busy time ÷ a 45-min average scan matches scans done (510 min ≈ 11, 541 min ≈ 12). A hand calculation put demand at about 104% of one scanner, so a line was expected.
+
 One seeded AnyLogic day is one sample, so I wrote a separate Monte Carlo model of the same spec in plain Python ([`verification/monte_carlo_check.py`](verification/monte_carlo_check.py)) and ran 2,000 days per scenario.
 
 | Metric (15% → 30%) | AnyLogic, 1 day | Monte Carlo, 2,000 days |
